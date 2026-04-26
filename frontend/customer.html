@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal - RestroSys</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .menu-item-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .menu-item-card h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+        .cart-panel {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">RestroSys Customer</div>
+        <ul class="nav-links">
+            <li><span id="welcomeUser" style="margin-right: 1rem;"></span></li>
+            <li><a href="#" id="logoutBtn" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main style="padding: 2rem 5%; max-width: 1200px; margin: auto;">
+        <h2>Order Food</h2>
+        <p class="text-muted">Browse our menu and place your order directly.</p>
+
+        <div class="menu-grid" id="customerMenuGrid">
+            <!-- Loaded dynamically -->
+        </div>
+
+        <div class="cart-panel">
+            <h3>Your Cart</h3>
+            <div id="cartItemsContainer" style="margin: 1rem 0;">
+                <p style="color: #a4b0be;">Cart is empty.</p>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-top: 1rem;">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="placeOrderBtn">Place Order</button>
+        </div>
+
+        <h2 style="margin-top: 3rem;">Your Recent Orders</h2>
+        <table style="margin-top: 1rem;">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="myOrdersTable">
+                <!-- Loaded dynamically -->
+            </tbody>
+        </table>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

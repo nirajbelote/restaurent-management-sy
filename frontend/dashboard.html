@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RestroSys</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">RestroSys</div>
+            <ul class="sidebar-menu">
+                <li class="active" data-target="dashboard-view">Dashboard</li>
+                <li data-target="menu-view">Menu Management</li>
+                <li data-target="orders-view">Order Management</li>
+                <li data-target="reservations-view">Table Reservations</li>
+                <li data-target="billing-view">Billing / Invoice</li>
+                <li id="logoutBtn" style="margin-top: 2rem; color: #ff4757;">Logout</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2 id="viewTitle">Dashboard Overview</h2>
+                <div class="user-info">
+                    Welcome, <span id="userNameDisplay">User</span>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="cards-grid">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <div class="value" id="totalOrdersStat">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <div class="value" id="totalRevenueStat">$0.00</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menu Management Section -->
+            <section id="menu-view" class="view-section">
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn btn-secondary" onclick="document.getElementById('addMenuForm').style.display='block'">+ Add New Item</button>
+                </div>
+                <!-- Simple Add Form (Hidden by default) -->
+                <div id="addMenuForm" style="display: none; background: var(--card-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h3>Add Menu Item</h3>
+                    <input type="text" id="mName" placeholder="Item Name" class="form-control" style="margin: 0.5rem 0; padding: 0.5rem; width: 100%;">
+                    <input type="number" id="mPrice" placeholder="Price" class="form-control" style="margin: 0.5rem 0; padding: 0.5rem; width: 100%;">
+                    <input type="text" id="mCat" placeholder="Category (e.g., Main Course)" class="form-control" style="margin: 0.5rem 0; padding: 0.5rem; width: 100%;">
+                    <button class="btn btn-primary" id="saveMenuBtn">Save</button>
+                    <button class="btn" onclick="document.getElementById('addMenuForm').style.display='none'">Cancel</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menuTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Order Management Section -->
+            <section id="orders-view" class="view-section">
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn btn-secondary" id="openAddOrderBtn">+ Place New Order</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer / Table</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Table Reservations Section -->
+            <section id="reservations-view" class="view-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Date & Time</th>
+                            <th>Table No</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Billing Section -->
+            <section id="billing-view" class="view-section">
+                <p>Select an order from the Order Management tab to generate a bill.</p>
+                <div id="billContainer" style="background: white; color: black; padding: 2rem; border-radius: 8px; max-width: 500px; margin-top: 1rem; display: none;">
+                    <h2 style="text-align: center; border-bottom: 1px dashed black; padding-bottom: 1rem;">RestroSys Invoice</h2>
+                    <div id="billDetails" style="margin-top: 1rem; line-height: 1.8;"></div>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="window.print()">Print Bill</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
